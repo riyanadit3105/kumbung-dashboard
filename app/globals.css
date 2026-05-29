@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary:   #050f05;
+    --bg-secondary: #0c1f0c;
+    --bg-card:      #0f2710;
+    --bg-card-hover:#132e14;
+    --border:       rgba(45, 158, 45, 0.15);
+    --border-hover: rgba(45, 158, 45, 0.35);
+    --text-primary: #e8f4e8;
+    --text-muted:   #7aad7a;
+    --text-dim:     #3d6b3d;
+    --accent:       #4dba4d;
+    --accent-glow:  rgba(77, 186, 77, 0.2);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* Selection */
+  ::selection { background: var(--accent-glow); color: var(--text-primary); }
+}
+
+@layer components {
+  /* Glass card */
+  .card {
+    @apply rounded-2xl border bg-[#0f2710]/80 backdrop-blur-sm;
+    border-color: var(--border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 24px var(--accent-glow);
+  }
+
+  /* Metric value */
+  .metric-value {
+    font-family: var(--font-mono);
+    @apply text-4xl font-bold tracking-tight;
+    color: var(--text-primary);
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-widest;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+  }
+
+  /* Glow button */
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200;
+    background: var(--accent);
+    color: var(--bg-primary);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: translateY(-1px);
+  }
+
+  /* Subtle divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* Ambient orb */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px var(--accent-glow);
+  }
+  .border-glow {
+    box-shadow: 0 0 16px var(--accent-glow), inset 0 0 16px var(--accent-glow);
+  }
+  .font-display { font-family: var(--font-display); }
+  .font-mono    { font-family: var(--font-mono); }
+}
